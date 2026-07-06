@@ -6,6 +6,11 @@ files, no restart-twice lag. Change your Ghostty theme and the next yazi you
 open simply matches it. All ~450 built-in Ghostty themes and any custom theme
 work, because the plugin reads the *resolved* config from Ghostty itself.
 
+![demo: stock yazi vs after syncing to the Ghostty theme](https://raw.githubusercontent.com/SpencerPresley/ghostty-yazi-flavor/main/assets/demo.gif)
+
+*(demo shows the CLI sibling — the visual result is identical; the plugin just
+does it automatically at every launch)*
+
 > [!TIP]
 > There's also a **standalone CLI** version of this that generates static
 > flavor files instead of theming at runtime:
