@@ -86,6 +86,17 @@ If yazi renders **colorless** inside tmux, the pane environment is missing
 set -ga update-environment COLORTERM
 ```
 
+## Development
+
+`main.lua` is runtime wiring only; `palette.lua` (config parsing) and
+`tmtheme.lua` (TextMate-theme rendering) are pure Lua with no yazi globals,
+and `theme.lua` holds the live `th` styling. The pure modules are tested with
+plain Lua — no yazi needed:
+
+```bash
+lua tests/run.lua
+```
+
 ## Sibling project
 
 Prefer generated *flavor files* and a file-watcher over a runtime plugin —
