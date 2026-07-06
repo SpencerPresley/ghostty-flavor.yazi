@@ -97,13 +97,31 @@ plain Lua — no yazi needed:
 lua tests/run.lua
 ```
 
-## Sibling project
+## This plugin or the CLI?
 
-Prefer generated *flavor files* and a file-watcher over a runtime plugin —
-e.g. to keep yazi config fully static? That's the CLI sibling:
+Same idea, two delivery mechanisms — this plugin has a CLI sibling,
 [ghostty-yazi-flavor](https://github.com/SpencerPresley/ghostty-yazi-flavor)
-(`uv tool install ghostty-yazi-flavor`), which also ships
-`install-watcher` (launchd / systemd) for regeneration on config changes.
+(on [PyPI](https://pypi.org/project/ghostty-yazi-flavor/)). Both read the
+same source (`ghostty +show-config`) and produce the same colors; pick one,
+running both is redundant.
+
+|  | this plugin | [CLI](https://github.com/SpencerPresley/ghostty-yazi-flavor) |
+|---|---|---|
+| Install | `ya pkg add SpencerPresley/ghostty-flavor` | `uv tool install ghostty-yazi-flavor` |
+| Sync happens | every yazi launch, automatically | file watcher / dotfiles hook / manual run |
+| UI colors | applied live, current launch | flavor file, read at next launch |
+| On disk | a cached tmTheme | a full inspectable flavor (`flavor.toml` + `tmtheme.xml`) |
+| Startup cost | ~15–20 ms (spawns ghostty) | none |
+| Best for | set-and-forget | declarative dotfiles, static config |
+
+**Use this plugin** if you just want yazi to match Ghostty with zero
+maintenance — it re-syncs itself on every launch.
+
+**Use the CLI** if you want theming to be static files you can read, diff,
+and version; if you drive your machine declaratively (chezmoi and friends) and
+want regeneration hooked into that pipeline or an OS-level watcher (launchd /
+systemd via its `install-watcher`) instead of yazi's runtime; or if your yazi
+predates the plugin API.
 
 ## License
 
